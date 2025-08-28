@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Enhanced</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-section">
+            <div class="theme-selector">
+                <div class="theme-btn gradient" data-theme="gradient">
+                    <i class="fas fa-palette"></i> Gradient
+                </div>
+                <div class="theme-btn light" data-theme="light">
+                    <i class="fas fa-sun"></i> Light
+                </div>
+                <div class="theme-btn dark" data-theme="dark">
+                    <i class="fas fa-moon"></i> Dark
+                </div>
+            </div>
+            
+            <h1><i class="fas fa-times-circle"></i> TIC TAC TOE <i class="far fa-circle"></i></h1>
+            
+            <div class="game-info" id="status">Player X's Turn</div>
+            
+            <div class="mode-selector">
+                <button class="mode-btn active" id="twoPlayerBtn"><i class="fas fa-users"></i> Two Players</button>
+                <button class="mode-btn" id="aiPlayerBtn"><i class="fas fa-robot"></i> Play vs AI</button>
+                <button class="mode-btn" id="onlinePlayerBtn"><i class="fas fa-globe"></i> Online Multiplayer</button>
+            </div>
+            
+            <div class="difficulty-container" id="difficultyContainer">
+                <label for="difficulty">AI Difficulty: <span class="slider-value" id="difficultyValue">5</span></label>
+                <div class="slider-container">
+                    <span>Easy</span>
+                    <input type="range" min="1" max="10" value="5" class="difficulty-slider" id="difficulty">
+                    <span>Hard</span>
+                </div>
+            </div>
+            
+            <div class="online-controls" id="onlineControls">
+                <button id="createGameBtn"><i class="fas fa-plus"></i> Create New Game</button>
+                
+                <div class="input-group">
+                    <input type="text" id="gameIdInput" placeholder="Enter Game ID">
+                    <button id="joinGameBtn"><i class="fas fa-sign-in-alt"></i> Join Game</button>
+                </div>
+                
+                <div class="share-link" id="shareLink">
+                    Share this link with your friend: <span id="gameLink"></span>
+                </div>
+                
+                <button id="leaveGameBtn" style="display:none; margin-top:10px;"><i class="fas fa-sign-out-alt"></i> Leave Game</button>
+            </div>
+            
+            <div class="game-board" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="undo"><i class="fas fa-undo"></i> Undo Move</button>
+                <button id="restart"><i class="fas fa-redo"></i> Restart Game</button>
+                <button id="newGame"><i class="fas fa-plus-circle"></i> New Game</button>
+            </div>
+            
+            <div class="scoreboard">
+                <div class="score score-x">
+                    <h3>Player X</h3>
+                    <div class="score-value" id="scoreX">0</div>
+                </div>
+                <div class="score score-o">
+                    <h3>Player O</h3>
+                    <div class="score-value" id="scoreO">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-section" id="chatSection">
+            <div class="chat-header">
+                <i class="fas fa-comments"></i> Game Chat
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message system">Welcome to Tic Tac Toe! Start chatting when you're in an online game.</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type your message..." disabled>
+                <button id="sendMessageBtn" disabled><i class="fas fa-paper-plane"></i> Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
